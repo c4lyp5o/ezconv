@@ -1,0 +1,14 @@
+# ezconv with Docker Compose. It is a static site: no settings and no data:
+#
+#   cp compose.example.yml compose.yml
+#   docker compose up -d
+#
+# It works behind any reverse proxy (Traefik, Caddy, nginx, a cloud load
+# balancer) or none: point the proxy at port 5000. README, "Run behind a
+# reverse proxy", covers HTTPS and client IPs.
+services:
+  ezconv:
+    image: ghcr.io/c4lyp5o/ezconv:latest
+    restart: unless-stopped
+    ports:
+      - "5000:5000"

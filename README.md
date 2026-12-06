@@ -118,13 +118,11 @@ The image builds with Bun and ships only the static frontend in unprivileged
 Nginx. It preserves port 5000 for existing reverse-proxy/container deployments:
 
 ```bash
-docker build -t ezconv .
-docker run --rm -p 5000:5000 ezconv
-# Or: docker compose up -d --build
+cp compose.example.yml compose.yml
+docker compose up -d
 ```
 
-Compose supports `EZCONV_PORT` for the published port. Former backend `HOST`,
-`PORT`, and `TZ` variables are no longer used by the image.
+You should see ezconv at http://localhost:5000. It needs no settings and keeps no data.
 
 For LAN development, use `bun run dev --host 0.0.0.0`. File conversion works on
 HTTP LAN addresses; PWA installation and clipboard features still need HTTPS
@@ -133,6 +131,14 @@ HTTP LAN addresses; PWA installation and clipboard features still need HTTPS
 **PWA / offline**: the shell and fetched assets are cached by the service worker.
 Open the app and use each desired conversion/compression type online first;
 FFmpeg and PDF assets are loaded on demand, then available offline.
+
+
+### Run behind a reverse proxy
+
+ezconv works behind any reverse proxy (Traefik, Caddy, nginx, a cloud load balancer) or none. Point the proxy at port 5000 of the container.
+
+- **HTTPS**: conversion works over plain HTTP. Installing the app and the clipboard need HTTPS.
+- **Client IP**: nothing to set. ezconv serves static files only.
 
 ## 🔄 Supported Conversions
 

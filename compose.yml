@@ -1,8 +1,0 @@
-# Optional static frontend hosting; no backend or runtime environment needed.
-services:
-  ezconv:
-    image: ghcr.io/c4lyp5o/ezconv:latest
-    build: .
-    restart: unless-stopped
-    ports:
-      - "${EZCONV_PORT:-5000}:5000"
