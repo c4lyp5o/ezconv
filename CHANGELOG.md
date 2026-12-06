@@ -4,6 +4,11 @@ All notable changes to ezconv are documented here. Versions follow Semantic Vers
 
 ## [Unreleased]
 
+## [2.0.2] - 2026-12-06
+
+### Changed
+- Dependencies updated to their latest releases, with Biome 2.6.10 as the linter.
+
 ## [2.0.1] - 2026-11-22
 
 ### Changed
