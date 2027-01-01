@@ -4,6 +4,11 @@ All notable changes to ezconv are documented here. Versions follow Semantic Vers
 
 ## [Unreleased]
 
+## [2.1.0] - 2027-01-01
+
+### Changed
+- Dependencies updated, including ffmpeg.wasm 0.13 (FFmpeg 9).
+
 ## [2.0.3] - 2026-12-08
 
 ### Changed
